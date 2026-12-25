@@ -1,14 +1,12 @@
-// Recently played tracks from Last.fm (public, read-only data).
-// The API key is public by design: it can only read public profiles.
-const LASTFM_USER = 'j_109';
-const LASTFM_KEY = 'YOUR_LASTFM_API_KEY';
-const COUNT = 5;
+// Recently played tracks from ListenBrainz (public, read-only data, no key needed).
+const LB_USER = 'jspotify';
+const COUNT = 1; // just the current or most recent song
 // Anything containing one of these (case-insensitive) in the artist, track or album is never shown.
 const BLOCKLIST = [];
+const API = 'https://api.listenbrainz.org/1/user/' + encodeURIComponent(LB_USER);
 
 const list = document.getElementById('recent');
 const note = document.getElementById('music-note');
-const NO_ART = '2a96cbd8b46e442fc41c2b86b821562f';
 
 function ago(uts) {
   const m = Math.round((Date.now() / 1000 - uts) / 60);
@@ -20,42 +18,58 @@ function ago(uts) {
   return d + (d === 1 ? ' day ago' : ' days ago');
 }
 
+function norm(l, now) {
+  const m = l.track_metadata || {};
+  const map = m.mbid_mapping || {};
+  return {
+    name: m.track_name || '', artist: m.artist_name || '', album: m.release_name || '',
+    art: map.caa_id && map.caa_release_mbid ? 'https://coverartarchive.org/release/' + map.caa_release_mbid + '/' + map.caa_id + '-500.jpg' : '',
+    now, uts: l.listened_at
+  };
+}
+
 function blocked(t) {
-  const s = (t.name + ' ' + t.artist['#text'] + ' ' + t.album['#text']).toLowerCase();
+  const s = (t.name + ' ' + t.artist + ' ' + t.album).toLowerCase();
   return BLOCKLIST.some(w => s.includes(w.toLowerCase()));
 }
 
 function row(t) {
   const li = document.createElement('li');
-  const now = t['@attr'] && t['@attr'].nowplaying === 'true';
-  li.className = 'track' + (now ? ' now' : '');
-  const src = (t.image || []).find(i => i.size === 'large');
+  li.className = 'track' + (t.now ? ' now' : '');
   let art;
-  if (src && src['#text'] && !src['#text'].includes(NO_ART)) {
+  if (t.art) {
     art = document.createElement('img');
-    art.src = src['#text']; art.alt = ''; art.loading = 'lazy';
+    art.src = t.art; art.alt = ''; art.loading = 'lazy';
+    art.onerror = () => { const d = document.createElement('div'); d.className = 'art'; art.replaceWith(d); };
   } else {
     art = document.createElement('div'); art.className = 'art';
   }
-  const meta = document.createElement('div'); meta.className = 'info';
+  const info = document.createElement('div'); info.className = 'info';
   const title = document.createElement('div'); title.className = 't'; title.textContent = t.name;
-  const artist = document.createElement('div'); artist.className = 'a'; artist.textContent = t.artist['#text'];
-  meta.append(title, artist);
+  const artist = document.createElement('div'); artist.className = 'a'; artist.textContent = t.artist;
+  const album = document.createElement('div'); album.className = 'al'; album.textContent = t.album;
   const when = document.createElement('div'); when.className = 'when';
-  when.textContent = now ? 'Now playing' : t.date ? ago(+t.date.uts) : '';
-  li.append(art, meta, when);
+  when.textContent = t.now ? 'Now playing' : t.uts ? 'Last played ' + ago(t.uts) : '';
+  info.append(when, title, artist);
+  if (t.album) info.append(album);
+  li.append(art, info);
   return li;
 }
 
+async function get(path) {
+  const r = await fetch(API + path);
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).payload;
+}
+
 async function load() {
-  if (LASTFM_KEY === 'YOUR_LASTFM_API_KEY') { note.textContent = 'Live listening is not connected yet.'; return; }
   try {
-    const url = 'https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&format=json&limit=20' +
-      '&user=' + encodeURIComponent(LASTFM_USER) + '&api_key=' + encodeURIComponent(LASTFM_KEY);
-    const data = await (await fetch(url)).json();
-    const tracks = (data.recenttracks && data.recenttracks.track || []).filter(t => !blocked(t)).slice(0, COUNT);
+    const [playing, recent] = await Promise.all([get('/playing-now'), get('/listens?count=20')]);
+    const now = (playing.listens || []).map(l => norm(l, true));
+    const past = (recent.listens || []).map(l => norm(l, false));
+    const tracks = [...now, ...past].filter(t => !blocked(t)).slice(0, COUNT);
     list.replaceChildren(...tracks.map(row));
-    note.textContent = tracks.length ? 'Updates automatically.' : 'Nothing to show right now.';
+    note.textContent = tracks.length ? '' : 'Nothing to show yet. Check back soon.';
   } catch (e) {
     note.textContent = "Couldn't load my listening right now.";
   }

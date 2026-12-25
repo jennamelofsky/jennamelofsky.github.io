@@ -244,3 +244,31 @@ button.orb { cursor: pointer; font: inherit; }
 .track .when { font-size: .8rem; color: rgba(20,20,25,.5); flex: none; }
 .track.now .when { color: var(--pink); font-weight: 600; }
 .music-note { margin-top: 18px; font-size: .85rem !important; color: rgba(20,20,25,.5); }
+
+/* music: lifetime stats */
+.stats { margin: 72px auto 0; max-width: 760px; text-align: left; }
+.stats[hidden] { display: none; }
+.stats h2 { text-transform: none; font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 500; color: var(--pink); text-align: center; margin: 0 0 28px; letter-spacing: -.02em; }
+.stats h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; margin: 0 0 14px; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat { text-align: center; padding: 20px 12px; border-radius: 28px; border: 3px solid transparent; background: var(--face) padding-box, var(--rim-v) border-box; box-shadow: var(--lift-sm); }
+.stat .n { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 600; color: var(--ink); letter-spacing: -.02em; }
+.stat .l { font-size: .85rem; color: rgba(20,20,25,.6); margin-top: 2px; }
+.stat-cols { max-width: 520px; margin: 40px auto 0; }
+.bars { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.bar .top { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
+.bar .top span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .v { font-weight: 400; color: rgba(20,20,25,.55); flex: none; }
+.track-bar { height: 10px; border-radius: 999px; background: #e4e4e7; box-shadow: inset 0 1px 2px rgba(0,0,0,.12); overflow: hidden; }
+.track-bar .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f27ac0, var(--pink)); }
+.stats .music-note { text-align: center; }
+@media (max-width: 640px) { .stat-row { gap: 8px; } }
+
+/* music: single big "now playing / last played" card */
+.track { gap: 22px; padding: 18px 22px; border-radius: 32px; }
+.track img, .track .art { width: 112px; height: 112px; border-radius: 16px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.35); }
+.track .t { font-size: 1.25rem; margin-top: 2px; white-space: normal; }
+.track .a { font-size: 1rem; white-space: normal; }
+.track .al { font-size: .88rem; color: rgba(20,20,25,.5); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track .when { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; }
+@media (max-width: 480px) { .track img, .track .art { width: 84px; height: 84px; } .track { gap: 16px; padding: 14px 16px; } }
