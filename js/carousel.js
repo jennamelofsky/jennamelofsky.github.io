@@ -173,7 +173,7 @@ const fragmentShader = `
             col = mix(bcol / totalWeight, col, rimMask);
         }
 
-        col *= mix(0.91, 1.0, smoothstep(0.0, 0.38, shapeND));
+        // (the original darkened the lens center slightly; removed so artwork keeps its true colors)
 
         float r2 = shapeND * shapeND * 0.25;
         float gs = max(uNovaSize * uGlow * 0.003, 0.004);
@@ -220,6 +220,8 @@ const fragmentShader = `
         vec3 lensColor = glassLens(uCenter, uAspect, alpha);
         outputColor = mix(outputColor, lensColor, alpha);
         gl_FragColor = vec4(outputColor, 1.0);
+        // the scene is rendered in linear light: convert back to sRGB so colors match the source images
+        gl_FragColor = linearToOutputTexel(gl_FragColor);
     }
 `
 
@@ -495,7 +497,7 @@ function createCarousel(mount, options) {
         uDispersion: { value: cfg().dispersion },
         uBlur: { value: cfg().blur },
         uGlow: { value: cfg().glow },
-        uWhiteGlow: { value: 0.24 },
+        uWhiteGlow: { value: 0 }, // center glow off: it tinted the artwork (original: 0.24)
         uNovaSize: { value: 12 },
         uBlueRing: { value: cfg().blueRing },
         uRingRadius: { value: 0.49 },
