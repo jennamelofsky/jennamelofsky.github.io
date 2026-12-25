@@ -622,6 +622,8 @@ function createCarousel(mount, options) {
             if (isFocused) {
                 drawWidth *= focusScale
                 drawHeight *= focusScale
+                // the cover travels up with the case study as the page scrolls
+                y = options.getFocusScroll ? options.getFocusScroll() : 0
             } else if (drop[poolIndex] > 0) {
                 y = -drop[poolIndex] * H * 1.4
             }
@@ -1379,17 +1381,92 @@ export function initCarousel(root, overrides = {}) {
     const labelDesc = root.querySelector("#label-desc")
     const cursor = root.querySelector("#cursor")
     const closeBtn = root.querySelector("#close")
-    const openLink = root.querySelector("#open")
+    const caseLayer = root.querySelector("#case")
+    const caseSheet = root.querySelector("#case-sheet")
 
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches
     if (!canHover) cursor.remove()
 
     let active = 0
     let focused = false
+    let closing = false
+
+    /* ---- case study: pulled from the project page and shown under the enlarged cover ---- */
+    const caseCache = new Map()
+
+    async function buildCase(href) {
+        const wrap = document.createElement("div")
+        wrap.className = "case-inner project"
+        try {
+            const res = await fetch(href)
+            if (!res.ok) throw new Error(res.status)
+            const doc = new DOMParser().parseFromString(await res.text(), "text/html")
+            const main = doc.querySelector("main.project")
+            const base = new URL(href, location.href)
+            let seenHeading = false
+            let skippedIntro = false
+
+            for (const el of main.children) {
+                if (el.matches("a.back, h1")) continue // the carousel already shows the title
+                if (el.tagName === "P" && !skippedIntro) { skippedIntro = true; continue } // ...and the description
+                if (el.tagName === "H2") seenHeading = true
+                if (!seenHeading && el.matches("img.hero-img, .thumb")) continue // ...and the cover
+                wrap.append(document.importNode(el, true))
+            }
+            wrap.querySelectorAll("img").forEach((img) => {
+                img.src = new URL(img.getAttribute("src"), base).href
+            })
+        } catch {
+            wrap.innerHTML = `<p>Couldn't load the details here. <a href="${href}">Open the full page</a>.</p>`
+        }
+
+        const back = document.createElement("button")
+        back.type = "button"
+        back.className = "button case-back"
+        back.textContent = "Back to Projects"
+        back.addEventListener("click", requestClose)
+        wrap.append(back)
+        return wrap
+    }
+
+    async function showCase(href) {
+        caseSheet.replaceChildren()
+        if (!href) return
+        if (!caseCache.has(href)) caseCache.set(href, buildCase(href))
+        const node = await caseCache.get(href)
+        if (focused) caseSheet.replaceChildren(node)
+    }
+
+    /* ---- closing: glide back to the top first, then bring the carousel back ---- */
+    function requestClose() {
+        if (!focused || closing) return
+        closing = true
+        const finish = () => {
+            caseLayer.style.scrollBehavior = ""
+            engine.closeFocus()
+            closing = false
+        }
+        if (caseLayer.scrollTop <= 8) return finish()
+
+        caseLayer.style.scrollBehavior = "smooth"
+        caseLayer.scrollTo({ top: 0 })
+        const started = performance.now()
+        const wait = () => {
+            if (caseLayer.scrollTop <= 2 || performance.now() - started > 900) finish()
+            else requestAnimationFrame(wait)
+        }
+        requestAnimationFrame(wait)
+    }
+
+    // caption + Close follow the page scroll through a CSS variable
+    caseLayer.addEventListener("scroll", () => {
+        root.style.setProperty("--case-scroll", caseLayer.scrollTop)
+    }, { passive: true })
 
     const engine = createCarousel(mount, {
         projects,
         config,
+        getFocusScroll: () => caseLayer.scrollTop,
         cursorElement: canHover ? cursor : null,
         onActiveChange(index) {
             active = index
@@ -1399,16 +1476,23 @@ export function initCarousel(root, overrides = {}) {
         onFocusChange(open, index) {
             focused = open
             root.classList.toggle("is-focused", open)
-            if (open) openLink.href = projects[index].href || projects[active].href
+            caseLayer.setAttribute("aria-hidden", String(!open))
+            if (open) {
+                caseLayer.scrollTop = 0
+                showCase(projects[index].href)
+                caseLayer.focus({ preventScroll: true }) // lets the keyboard scroll it
+            } else {
+                setTimeout(() => { if (!focused) caseLayer.scrollTop = 0 }, 300)
+            }
         },
         onEntryDone(done) {
             root.classList.toggle("is-ready", done)
         },
     })
 
-    closeBtn.addEventListener("click", () => engine.closeFocus())
+    closeBtn.addEventListener("click", requestClose)
     window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && focused) engine.closeFocus()
+        if (e.key === "Escape") requestClose()
     })
 
     return engine
