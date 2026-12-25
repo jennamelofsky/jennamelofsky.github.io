@@ -355,3 +355,6 @@ button.orb { cursor: pointer; font: inherit; }
 .theme-switch:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
 .nav .nav-links { margin-left: auto; }
 .socials { align-items: center; }
+
+/* page titles use Figtree */
+.intro .big, .contact .big, .music .big { font-family: "Figtree", "Inter", sans-serif; font-weight: 700; }
