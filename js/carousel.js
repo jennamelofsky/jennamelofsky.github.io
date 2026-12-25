@@ -1368,6 +1368,11 @@ function createCarousel(mount, options) {
 /* ------------------------------------------------------------------ */
 export function initCarousel(root, overrides = {}) {
     const config = { ...DEFAULTS, ...overrides }
+    // canvas background follows the page theme (read live every frame)
+    Object.defineProperty(config, "background", {
+        enumerable: true,
+        get: () => getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#ffffff",
+    })
 
     const list = root.querySelector("#projects")
     const projects = [...list.querySelectorAll("li")].map((li) => ({
