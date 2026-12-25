@@ -2,7 +2,7 @@
   --ink: #12172b;
   --text: #4a4a52;
   --muted: #808089;
-  --pink: #e8419b;           /* accent (teal in the dark theme) */
+  --pink: #e8419b;           /* accent (icy cyan in the dark theme) */
   --pink-soft: #f27ac0;
   --bg: #ffffff;
   --faint: rgba(20,20,25,.5);
@@ -38,13 +38,13 @@
   --lift-sm: 0 .5px 1px rgba(0,0,0,.05), 0 3px 6px rgba(0,0,0,.06), 0 12px 20px -4px rgba(0,0,0,.16), 0 22px 34px -10px rgba(0,0,0,.14);
 }
 
-/* dark theme: grey page, white text, teal accent; the chrome metal is unchanged */
+/* dark theme: grey page, white text, icy cyan accent; the chrome metal is unchanged */
 html[data-theme="dark"] {
   --ink: #ffffff;
   --text: #e4e4e8;
   --muted: #9b9ba5;
-  --pink: #4fe0d0;
-  --pink-soft: #a8f2e8;
+  --pink: #aefdff;
+  --pink-soft: #79e6ec;
   --bg: #3a3a3f;
   --faint: rgba(255,255,255,.5);
   --rule: #54545b;

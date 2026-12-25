@@ -1,0 +1,40 @@
+{
+ "minutes": 370666,
+ "artists": 6946,
+ "tracks": 23004,
+ "since": "2013",
+ "genres": [
+  {
+   "name": "Hip hop",
+   "pct": 9
+  },
+  {
+   "name": "Pop",
+   "pct": 9
+  },
+  {
+   "name": "Indie rock",
+   "pct": 8
+  },
+  {
+   "name": "Indie pop",
+   "pct": 5
+  },
+  {
+   "name": "Contemporary R&B",
+   "pct": 5
+  },
+  {
+   "name": "Dream pop",
+   "pct": 4
+  },
+  {
+   "name": "Alternative rock",
+   "pct": 3
+  },
+  {
+   "name": "R&B",
+   "pct": 3
+  }
+ ]
+}
