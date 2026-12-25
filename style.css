@@ -272,3 +272,8 @@ button.orb { cursor: pointer; font: inherit; }
 .track .al { font-size: .88rem; color: rgba(20,20,25,.5); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .track .when { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; }
 @media (max-width: 480px) { .track img, .track .art { width: 84px; height: 84px; } .track { gap: 16px; padding: 14px 16px; } }
+
+/* PNG icons used as masks so they take the orb's color (gray, pink on hover) */
+.orb .ico { display: block; width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.ico-linkedin { --m: url("images/icons/linkedin.png"); }
+.ico-music { --m: url("images/icons/music-note.png"); width: 20px !important; height: 20px !important; }
