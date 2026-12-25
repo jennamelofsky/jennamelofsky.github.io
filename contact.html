@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact — Jenna Melofsky</title>
-  <meta name="description" content="Jenna Melofsky — product and tech portfolio. Management Information Systems at UT Austin.">
+  <title>Jenna Melofsky - Contact</title>
+  <meta name="description" content="Jenna Melofsky - product and tech portfolio. Management Information Systems at UT Austin.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@800&display=swap" rel="stylesheet">
@@ -23,7 +23,11 @@
     <section class="contact">
       <h1 class="big">Let's talk.</h1>
       <p>Send me a message and it will land straight in my inbox.</p>
-      <form id="contact-form" class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Web3Forms access key: public by design, it only routes messages to your inbox. Paste yours here. -->
+        <input type="hidden" name="access_key" value="eefdc558-7356-4002-be78-ddf26cded8bd">
+        <input type="hidden" name="subject" value="New message from jennamelofsky.com">
+        <input type="hidden" name="from_name" value="jennamelofsky.com contact form">
         <label>Name
           <input type="text" name="name" required autocomplete="name">
         </label>
@@ -33,8 +37,8 @@
         <label>Message
           <textarea name="message" rows="6" required></textarea>
         </label>
-        <!-- honeypot: real people never see or fill this; bots do -->
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <!-- spam trap: real visitors never see or tick this; bots do -->
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="button" type="submit">Send Message</button>
         <p class="form-status" id="status" role="status"></p>
       </form>
@@ -56,19 +60,30 @@
   <script>
     var form = document.getElementById('contact-form');
     var status = document.getElementById('status');
+    var button = form.querySelector('button[type="submit"]');
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
-        status.textContent = 'This form is not connected yet. See the setup note.';
+      if (form.access_key.value === 'YOUR_ACCESS_KEY') {
+        status.textContent = 'This form is not connected yet.';
         return;
       }
       status.textContent = 'Sending…';
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-        .then(function (r) {
-          if (r.ok) { form.reset(); status.textContent = 'Thanks! Your message was sent.'; }
-          else { status.textContent = 'Something went wrong. Please try again.'; }
+      button.disabled = true;
+
+      var data = Object.fromEntries(new FormData(form));
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res.success) { form.reset(); status.textContent = 'Thanks! Your message was sent.'; }
+          else { status.textContent = res.message || 'Something went wrong. Please try again.'; }
         })
-        .catch(function () { status.textContent = 'Network error. Please try again.'; });
+        .catch(function () { status.textContent = 'Network error. Please try again.'; })
+        .then(function () { button.disabled = false; });
     });
   </script>
 
