@@ -22,33 +22,26 @@
     </div>
   </nav>
 
-  <main class="page portfolio">
-    <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Projects">
-      <div class="stage" id="stage">
-        <button class="slide s1" type="button" data-title="Unraveled" data-desc="A concept helping users track and reframe anxious thought patterns." data-href="projects/unraveled.html" aria-label="Unraveled"><span class="slide-art"><span class="slide-label">Unraveled</span></span></button>
-        <button class="slide s2" type="button" data-title="Project Two" data-desc="One-line description of the problem and your role." data-href="projects/project-two.html" aria-label="Project Two"><span class="slide-art"><span class="slide-label">Project Two</span></span></button>
-        <button class="slide s3" type="button" data-title="Project Three" data-desc="One-line description of the problem and your role." data-href="projects/project-three.html" aria-label="Project Three"><span class="slide-art"><span class="slide-label">Project Three</span></span></button>
-        <button class="slide s4" type="button" data-title="Project Four" data-desc="One-line description of the problem and your role." data-href="projects/project-four.html" aria-label="Project Four"><span class="slide-art"><span class="slide-label">Project Four</span></span></button>
-      </div>
-    </div>
-    <div class="carousel-controls">
-      <button class="orb" id="prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
-      <span class="counter" id="counter" aria-live="polite">01 / 04</span>
-      <button class="orb" id="next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
-    </div>
-    <p class="hint">Drag, swipe, or use the arrows. Click the centered project to open it.</p>
+  <main class="portfolio-gl" id="carousel-root">
+    <div id="gl" class="gl" aria-hidden="true"></div>
 
-    <div class="modal" id="modal" hidden>
-      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title">
-        <p class="modal-count" id="m-count"></p>
-        <h2 id="m-title"></h2>
-        <p id="m-desc"></p>
-        <div class="modal-actions">
-          <a class="button" id="m-link" href="#">View case study</a>
-          <button class="button" id="m-close" type="button">Close</button>
-        </div>
+    <div id="caption" class="gl-caption">
+      <div id="labels" class="gl-labels">
+        <div id="label-brand" class="gl-brand"></div>
+        <div id="label-desc"></div>
       </div>
     </div>
+    <a id="open" class="button gl-open" href="#">View case study</a>
+    <div id="cursor" class="gl-cursor">Click to learn more</div>
+    <button id="close" class="gl-close" type="button" aria-label="Close focused project">Close</button>
+
+    <!-- Project data. Add image="..." (a file in /images) to show real artwork.
+         This list is also the fallback if WebGL isn't available. -->
+    <ul id="projects" class="project-list">
+      <li data-title="Unraveled" data-desc="A Chrome extension for online shoppers that gives each item a sustainability score and suggests better alternatives." data-href="projects/unraveled.html" data-image="images/unraveled.jpg"><a href="projects/unraveled.html">Unraveled</a></li>
+      <li data-title="Polaroid" data-desc="A marketing plan for Polaroid, built for a marketing class." data-href="projects/polaroid.html" data-image="images/polaroid.jpg"><a href="projects/polaroid.html">Polaroid</a></li>
+      <li data-title="Longhorn Bank" data-desc="One-line description of the project and your role." data-href="projects/longhorn-bank.html" data-image=""><a href="projects/longhorn-bank.html">Longhorn Bank</a></li>
+    </ul>
   </main>
 
   <footer>
@@ -63,88 +56,19 @@
     </div>
   </footer>
 
-  <script>
-  (function () {
-    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
-    var n = slides.length;
-    var pos = 0, target = 0, dragging = false, moved = false, startX = 0, startPos = 0;
-    var counter = document.getElementById('counter');
-    var stage = document.getElementById('stage');
-
-    function wrap(d) { // shortest signed distance on a ring
-      d = ((d % n) + n) % n;
-      return d > n / 2 ? d - n : d;
-    }
-    function render() {
-      var w = stage.clientWidth;
-      slides.forEach(function (s, i) {
-        var d = wrap(i - pos), a = Math.abs(d);
-        var x = d * w * 0.56;
-        var rot = Math.max(-1, Math.min(1, d)) * -38;
-        var scale = 1 - Math.min(a, 2) * 0.12;
-        s.style.transform = 'translateX(' + x + 'px) translateZ(' + (-a * 160) + 'px) rotateY(' + rot + 'deg) scale(' + scale + ')';
-        s.style.opacity = a > 1.6 ? 0 : 1 - a * 0.25;
-        s.style.zIndex = 10 - Math.round(a * 2);
-        s.style.pointerEvents = a > 1.6 ? 'none' : 'auto';
-        s.classList.toggle('is-center', a < 0.5);
+  <script src="vendor/gsap.min.js"></script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+  <script type="module">
+    import { initCarousel } from "./js/carousel.js";
+    const root = document.getElementById("carousel-root");
+    try {
+      initCarousel(root, {
+        entryAnimation: !matchMedia("(prefers-reduced-motion: reduce)").matches,
       });
-      var c = ((Math.round(pos) % n) + n) % n;
-      counter.textContent = String(c + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    } catch (err) {
+      console.error("Carousel unavailable, showing simple list.", err);
+      root.classList.add("has-error");
     }
-    function tick() {
-      pos += (target - pos) * 0.14;
-      if (Math.abs(target - pos) < 0.001) pos = target;
-      render();
-      requestAnimationFrame(tick);
-    }
-    function go(i) { target = i; }
-    document.getElementById('prev').onclick = function () { go(Math.round(target) - 1); };
-    document.getElementById('next').onclick = function () { go(Math.round(target) + 1); };
-
-    stage.addEventListener('pointerdown', function (e) {
-      dragging = true; moved = false; startX = e.clientX; startPos = target;
-    });
-    window.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      var dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) moved = true;
-      target = startPos - dx / (stage.clientWidth * 0.5);
-    });
-    window.addEventListener('pointerup', function () {
-      if (!dragging) return;
-      dragging = false;
-      target = Math.round(target);
-    });
-    slides.forEach(function (s, i) {
-      s.addEventListener('click', function () {
-        if (moved) return;
-        var d = wrap(i - Math.round(target));
-        if (d === 0) openModal(i); else go(Math.round(target) + d);
-      });
-    });
-    window.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') go(Math.round(target) - 1);
-      if (e.key === 'ArrowRight') go(Math.round(target) + 1);
-      if (e.key === 'Escape') closeModal();
-    });
-
-    var modal = document.getElementById('modal');
-    function openModal(i) {
-      var s = slides[i];
-      document.getElementById('m-title').textContent = s.dataset.title;
-      document.getElementById('m-desc').textContent = s.dataset.desc;
-      document.getElementById('m-link').href = s.dataset.href;
-      document.getElementById('m-count').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
-      modal.hidden = false;
-      document.getElementById('m-close').focus();
-    }
-    function closeModal() { modal.hidden = true; }
-    document.getElementById('m-close').onclick = closeModal;
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-
-    window.addEventListener('resize', render);
-    tick();
-  })();
   </script>
 
 </body>
