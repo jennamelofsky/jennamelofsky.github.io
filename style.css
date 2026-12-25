@@ -193,9 +193,10 @@ button.orb { cursor: pointer; font: inherit; }
 .form { display: grid; gap: 20px; width: min(100%, 560px); margin: 36px auto 0; text-align: left; }
 .form label { display: grid; gap: 8px; font-weight: 600; font-size: .9rem; color: var(--ink); }
 .form input, .form textarea {
-  font: inherit; font-weight: 400; color: var(--ink); padding: 14px 18px; border-radius: 18px; border: 1px solid #fff; resize: vertical;
+  font: inherit; font-weight: 400; color: var(--ink); padding: 14px 24px; border-radius: 999px; border: 1px solid #fff; resize: vertical;
   background: #f4f4f5; box-shadow: 0 0 0 1.5px #cfcfd4, inset 0 2px 5px rgba(0,0,0,.08);
 }
+.form textarea { border-radius: 30px; }
 .form input:focus, .form textarea:focus { outline: none; box-shadow: 0 0 0 2px var(--pink), inset 0 2px 5px rgba(0,0,0,.06); }
 .form .button { justify-self: center; cursor: pointer; font-family: inherit; }
 .form-status { margin: 0; min-height: 1.5em; color: var(--muted); text-align: center; }
