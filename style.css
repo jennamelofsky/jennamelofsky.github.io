@@ -366,3 +366,7 @@ button.orb { cursor: pointer; font: inherit; }
 
 /* nav: toggle on the left; home, portfolio and contact grouped on the right */
 .nav .theme-switch { margin-left: 14px; }
+
+/* project pages: "time ⟡ role" line under the description */
+.project .facts { max-width: none; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin: 36px 0 48px; color: var(--pink); font-weight: 500; font-size: 1.05rem; letter-spacing: .02em; }
+.facts .gem { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; flex: none; }
