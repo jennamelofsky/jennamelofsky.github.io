@@ -43,8 +43,9 @@ html[data-theme="dark"] {
   --ink: #ffffff;
   --text: #e4e4e8;
   --muted: #9b9ba5;
-  --pink: #aefdff;
-  --pink-soft: #79e6ec;
+  --pink: #f4f4f6;
+  --pink-soft: #d2d2d8;
+  --hover: #aefdff;
   --bg: #3a3a3f;
   --faint: rgba(255,255,255,.5);
   --rule: #54545b;
@@ -105,7 +106,7 @@ svg { display: block; }
   padding: 8px 18px; border-radius: 999px; text-decoration: none;
   font-weight: 600; font-size: .95rem; color: var(--metal-link); transition: color .15s, background .15s;
 }
-.nav-links a:hover { color: var(--pink); }
+.nav-links a:hover { color: var(--hover, var(--pink)); }
 .nav-links a.active { color: var(--pink); background: var(--metal-active); box-shadow: inset 0 1px 2px rgba(0,0,0,.06); }
 
 /* ---------- sections ---------- */
@@ -122,6 +123,8 @@ h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .14em; color
 }
 .text-link svg { width: 22px; height: 22px; transition: transform .2s; }
 .text-link:hover svg { transform: translateX(5px); }
+.text-link { transition: color .15s, border-color .15s; }
+.text-link:hover { color: var(--hover, var(--pink)); border-bottom-color: var(--hover, var(--pink)); }
 
 /* ---------- chrome buttons ---------- */
 .button {
@@ -132,7 +135,7 @@ h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .14em; color
   box-shadow: var(--inset), var(--lift-sm);
   transition: color .15s, transform .15s;
 }
-.button:hover { color: var(--pink); transform: translateY(-2px); }
+.button:hover { color: var(--hover, var(--pink)); transform: translateY(-2px); }
 
 .orb {
   width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--metal-orb);
@@ -141,7 +144,7 @@ h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .14em; color
   box-shadow: var(--lift-sm);
   transition: color .15s, transform .15s;
 }
-.orb:hover { color: var(--pink); transform: translateY(-2px); }
+.orb:hover { color: var(--hover, var(--pink)); transform: translateY(-2px); }
 .orb svg { width: 22px; height: 22px; }
 
 /* ---------- work cards ---------- */
@@ -152,7 +155,7 @@ h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .14em; color
   box-shadow: 0 0 0 1.5px #d2d2d6, 0 18px 36px -16px rgba(0,0,0,.25);
   transition: transform .2s, box-shadow .2s;
 }
-.card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1.5px var(--pink), 0 24px 44px -16px rgba(0,0,0,.3); }
+.card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1.5px var(--hover, var(--pink)), 0 24px 44px -16px rgba(0,0,0,.3); }
 .card h3 { margin: 18px 10px 6px; font-size: 1.2rem; }
 .card p { margin: 0 10px 10px; font-size: .98rem; }
 .tags { margin: 0 10px; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--pink); font-weight: 600; }
@@ -177,7 +180,7 @@ footer p { margin: 0; font-size: .8rem; text-align: center; }
 
 /* ---------- project pages ---------- */
 .project .back { color: var(--muted); text-decoration: none; }
-.project .back:hover { color: var(--pink); }
+.project .back:hover { color: var(--hover, var(--pink)); }
 .project h1 { font-family: "Syne", "Inter", sans-serif; font-weight: 800; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.05; margin: 20px 0 12px; }
 .project h2 { margin: 56px 0 12px; font-size: .95rem; }
 .project p { max-width: 62ch; font-size: 1.1rem; }
@@ -229,7 +232,7 @@ body:has(.is-focused) footer { opacity: 0; pointer-events: none; }
 }
 .has-error .project-list li { margin: 0 0 14px; }
 .has-error .project-list a { text-decoration: none; color: var(--ink); font-weight: 600; }
-.has-error .project-list a:hover { color: var(--pink); }
+.has-error .project-list a:hover { color: var(--hover, var(--pink)); }
 
 /* footer floats over the full-screen carousel */
 .is-portfolio footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; max-width: none; padding: 20px 32px 24px; pointer-events: none; }
@@ -347,7 +350,7 @@ button.orb { cursor: pointer; font: inherit; }
   transition: transform .25s cubic-bezier(.3,.8,.3,1.1), width .2s;
 }
 .theme-switch:active::after { width: 29px; }
-.theme-switch[aria-checked="true"] { background: linear-gradient(var(--pink), var(--pink-soft)) padding-box, var(--rim-v) border-box; }
+.theme-switch[aria-checked="true"] { background: linear-gradient(#b9b9c0, #9d9da5) padding-box, var(--rim-v) border-box; }
 .theme-switch[aria-checked="true"]::after { transform: translateX(24px); }
 .theme-switch[aria-checked="true"]:active::after { transform: translateX(19px); }
 .theme-switch:hover { transform: translateY(-1px); }
