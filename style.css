@@ -259,8 +259,12 @@ button.orb { cursor: pointer; font: inherit; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 @media (max-width: 640px) {
-  .is-portfolio footer { padding: 14px 18px 16px; gap: 10px; }
-  .is-portfolio footer p { font-size: .72rem; }
+  .is-portfolio footer { padding: 10px 16px 14px; gap: 0; }
+  .is-portfolio footer p { display: none; }  /* copyright is on every other page; keeps the carousel caption clear */
+  .is-portfolio footer .orb { width: 40px; height: 40px; }
+  .is-portfolio footer .orb svg, .is-portfolio footer .orb .ico { width: 18px; height: 18px; }
+  .gl-labels { font-size: .86rem; line-height: 1.35; }
+  .gl-brand { font-size: 1.05rem; }
   .gl-close { top: 112px; }
 }
 
