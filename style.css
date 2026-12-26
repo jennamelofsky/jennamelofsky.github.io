@@ -100,10 +100,6 @@ svg { display: block; }
   background: var(--face) padding-box, var(--rim-v) border-box;
   box-shadow: var(--inset), var(--lift-lg);
 }
-/* home icon: sits directly on the bar (same 19px rounded house as the Framer site) */
-.nav .home { width: 19px; height: 19px; margin-left: 14px; display: block; color: var(--metal-icon); transition: color .15s; }
-.nav .home svg { width: 100%; height: 100%; }
-.nav .home:hover, .nav .home.active { color: var(--pink); }
 .nav-links { display: flex; gap: 4px; }
 .nav-links a {
   padding: 8px 18px; border-radius: 999px; text-decoration: none;
@@ -192,8 +188,7 @@ footer p { margin: 0; font-size: .8rem; text-align: center; }
 
 @media (max-width: 640px) {
   .nav { left: 12px; right: 12px; top: 14px; padding: 0 8px 0 6px; }
-  .nav .home { margin-left: 12px; }
-  .nav-links a { padding: 8px 11px; font-size: .88rem; }
+    .nav-links a { padding: 8px 11px; font-size: .88rem; }
 }
 
 /* ---------- WebGL carousel (portfolio page) ---------- */
@@ -360,5 +355,11 @@ button.orb { cursor: pointer; font: inherit; }
 .nav .nav-links { margin-left: auto; }
 .socials { align-items: center; }
 
-/* page titles use Figtree */
-.intro .big, .contact .big, .music .big { font-family: "Figtree", "Inter", sans-serif; font-weight: 700; }
+/* page titles use Fraunces Bold */
+.intro .big, .contact .big, .music .big { font-family: "Fraunces", Georgia, serif; font-weight: 700; }
+.text-link { font-family: "Fraunces", Georgia, serif; font-weight: 400; }
+.intro .big { font-size: clamp(2.1rem, 5.2vw, 3.5rem); line-height: 1.1; }
+.contact .big, .music .big { font-size: clamp(3rem, 9vw, 6.4rem); line-height: 1.05; max-width: 14ch; text-wrap: balance; }
+
+/* nav: toggle on the left; home, portfolio and contact grouped on the right */
+.nav .theme-switch { margin-left: 14px; }
