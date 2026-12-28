@@ -35,6 +35,20 @@
       </div>
     </section>
   </main>
+  <div class="scroll-hint" id="scroll-hint" aria-hidden="true">Scroll to learn more
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <script>
+    // nudge people to scroll ~5 seconds in, and stop once they have
+    (function () {
+      var hint = document.getElementById('scroll-hint');
+      var done = false;
+      function stop() { done = true; hint.classList.remove('show'); window.removeEventListener('scroll', onScroll); }
+      function onScroll() { if (window.scrollY > 30) stop(); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      setTimeout(function () { if (!done && window.scrollY <= 30) hint.classList.add('show'); }, 5000);
+    })();
+  </script>
   <script src="js/music.js"></script>
   <script src="js/stats.js"></script>
 

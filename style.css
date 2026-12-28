@@ -559,3 +559,23 @@ body.is-music .music .big { margin-top: 0; }
 .contact .form .button { margin-top: 26px; }
 .contact .form .button { margin-top: 30px; }
 .stats h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+
+/* summary stat tiles stack on narrow screens */
+@media (max-width: 560px) { .stat-row { grid-template-columns: 1fr; gap: 12px; } .stat { padding: 16px 12px; } }
+
+/* score bar spans the same width as the cover image; the legend spreads across it */
+.project .score { max-width: none; width: 100%; }
+.project .score-key { justify-content: space-between; gap: 8px 20px; }
+.project p { max-width: none; }
+
+/* music: "scroll to learn more" nudge that fades in a few seconds after load */
+.scroll-hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 6px; font-size: .82rem; letter-spacing: .02em; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity .7s; }
+.scroll-hint svg { width: 16px; height: 16px; }
+.scroll-hint.show { opacity: 1; animation: hint 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .scroll-hint.show { animation: none; } }
+
+/* song plaque: a glint sweeps across the metal when hovered */
+.plaque::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 55%; pointer-events: none; background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,.55) 50%, transparent 80%); transform: translateX(-130%) skewX(-12deg); mix-blend-mode: soft-light; }
+@media (hover: hover) { .plaque:hover::after { animation: plaque-shine .9s ease-out; } }
+@keyframes plaque-shine { to { transform: translateX(260%) skewX(-12deg); } }
+@media (prefers-reduced-motion: reduce) { .plaque:hover::after { animation: none; } }
