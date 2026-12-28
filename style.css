@@ -459,3 +459,90 @@ body.is-contact main.page { padding-top: 122px; }
 .contact .form { gap: 10px; }
 .contact .form .button { margin-top: 4px; }
 .contact .form textarea { resize: vertical; }
+
+/* music page: same distance under the nav bar as the contact page */
+body.is-music main.page { padding-top: 122px; }
+body.is-music .music .big { margin-top: 0; }
+
+/* music: title on one line; album art sized to the window height so art + plaque sit on the first screen */
+.music .big { white-space: nowrap; max-width: none; font-size: clamp(1.7rem, 8.4vw, 4.2rem); margin-bottom: 20px; }
+.recent { width: clamp(220px, calc(100vh - 385px), 440px); width: clamp(220px, calc(100dvh - 385px), 440px); max-width: 100%; margin-top: 0; }
+.plaque { margin-top: 16px; padding: 12px 18px 14px; }
+.plaque .when { font-size: .7rem; margin-bottom: 4px; }
+.plaque .t { font-size: 1.15rem; }
+.plaque .a { font-size: .92rem; }
+.plaque .al { font-size: .82rem; }
+
+/* music (desktop): album art on the left, title and plaque stacked on the right */
+@media (min-width: 761px) {
+  .music { --art: clamp(240px, calc(100vh - 200px), 480px); --art: clamp(240px, calc(100dvh - 200px), 480px);
+    display: grid; grid-template-columns: var(--art) minmax(0, 1fr); grid-template-rows: 1fr auto auto; column-gap: clamp(32px, 5vw, 72px); max-width: 1000px; margin: 0 auto; text-align: left; }
+  .music .big { grid-column: 2; grid-row: 1; align-self: center; white-space: normal; text-wrap: balance; text-align: left; margin: 0; max-width: none; font-size: clamp(2.6rem, 5.6vw, 4.8rem); line-height: 1.02; }
+  .recent, .np { display: contents; }
+  .np .cover { grid-column: 1; grid-row: 1 / span 2; width: var(--art); height: var(--art); }
+  .plaque { grid-column: 2; grid-row: 2; align-self: end; width: 100%; margin: 0; padding: 16px 22px 18px; }
+  .plaque .when { font-size: .74rem; }
+  .plaque .t { font-size: 1.35rem; }
+  .plaque .a { font-size: 1rem; }
+  .plaque .al { font-size: .88rem; }
+  .music #music-note { grid-column: 1 / -1; grid-row: 3; text-align: center; }
+}
+@media (min-width: 761px) {
+  .music { position: relative; height: var(--art); grid-template-rows: minmax(0, 1fr) auto; }
+  .music #music-note { position: absolute; left: 0; right: 0; top: 100%; margin: 8px 0 0; grid-row: auto; }
+}
+
+/* music (desktop), take 2: smaller art; title + plaque stacked to the same height as the art */
+@media (min-width: 761px) {
+  .music { --art: clamp(220px, calc(100vh - 380px), 330px); --art: clamp(220px, calc(100dvh - 380px), 330px);
+    grid-template-columns: var(--art) minmax(0, 520px); justify-content: center; column-gap: clamp(28px, 4vw, 56px); max-width: none; }
+  .music .big { align-self: start; font-size: clamp(2.6rem, 7.4vw, 4.6rem); line-height: 1.02; }
+  .plaque { align-self: end; padding: 14px 20px 16px; }
+  .plaque .t { font-size: 1.25rem; }
+}
+
+/* music (desktop): the top block is centered in the first screen and the recap starts right at the fold */
+@media (min-width: 761px) {
+  .music { --art: clamp(220px, calc(100vh - 380px), 380px); --art: clamp(220px, calc(100dvh - 380px), 380px);
+    margin-top: max(0px, calc((100vh - 162px - var(--art)) / 2)); margin-top: max(0px, calc((100dvh - 162px - var(--art)) / 2)); }
+  .stats { margin-top: max(48px, calc((100vh - 162px - var(--art)) / 2 + 40px)); margin-top: max(48px, calc((100dvh - 162px - var(--art)) / 2 + 40px)); }
+}
+@media (min-width: 761px) {
+  body.is-music { --art: clamp(220px, calc(100vh - 380px), 380px); --art: clamp(220px, calc(100dvh - 380px), 380px); }
+}
+
+/* music (desktop), take 3: plaque is exactly as wide as the title and stretches to fill the space under it */
+.d-br { display: none; }
+@media (min-width: 761px) {
+  .d-br { display: inline; }
+  .music { grid-template-columns: var(--art) max-content; grid-template-rows: auto minmax(0, 1fr); row-gap: 16px; }
+  .music .big { white-space: nowrap; }
+  .plaque { width: 0; min-width: 100%; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 16px 22px; }
+  .plaque .when { font-size: .78rem; margin-bottom: 8px; }
+  .plaque .t { font-size: 1.45rem; }
+  .plaque .a { font-size: 1.05rem; margin-top: 4px; }
+  .plaque .al { font-size: .92rem; margin-top: 4px; }
+}
+
+/* music (desktop), take 4: proportions taken from the mockup (everything scales with the art size) */
+@media (min-width: 761px) {
+  body.is-music, .music {
+    --art: min(clamp(220px, calc(100vh - 380px), 380px), calc((100vw - 80px) / 2.5));
+    --art: min(clamp(220px, calc(100dvh - 380px), 380px), calc((100vw - 80px) / 2.5));
+  }
+  .music { grid-template-columns: var(--art) calc(var(--art) * 1.3); column-gap: calc(var(--art) * .18); grid-template-rows: minmax(0, 1fr) auto; row-gap: 0; }
+  .music .big { align-self: start; font-size: calc(var(--art) * .18); line-height: 1.2; }
+  .plaque { width: 100%; min-width: 0; height: calc(var(--art) * .5); align-self: end; box-sizing: border-box; }
+}
+@media (min-width: 761px) { .music .big { font-size: calc(var(--art) * .205); } }
+@media (min-width: 761px) { .music .big { line-height: 1.06; } }
+
+/* music (phone layout): title on two lines, art sized to leave room for it */
+@media (max-width: 760px) {
+  .d-br { display: inline; }
+  .music .big { font-size: clamp(2rem, 12.5vw, 3.6rem); line-height: 1.06; margin-bottom: 18px; }
+  .recent { width: clamp(220px, calc(100vh - 470px), 440px); width: clamp(220px, calc(100dvh - 470px), 440px); max-width: 100%; }
+}
+
+/* recap heading matches the page title font */
+.stats h2 { font-family: "Fraunces", Georgia, serif; font-weight: 700; }
