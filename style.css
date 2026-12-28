@@ -368,5 +368,42 @@ button.orb { cursor: pointer; font: inherit; }
 .nav .theme-switch { margin-left: 14px; }
 
 /* project pages: "time ⟡ role" line under the description */
-.project .facts { max-width: none; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin: 36px 0 48px; color: var(--pink); font-weight: 500; font-size: 1.05rem; letter-spacing: .02em; }
+.project .facts { max-width: none; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin: 14px 0 48px; color: var(--pink); font-weight: 500; font-size: 1.05rem; letter-spacing: .02em; }
 .facts .gem { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; flex: none; }
+
+/* case study layout (project pages) */
+.project h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); text-transform: none; letter-spacing: -.02em; color: var(--ink); font-weight: 600; margin: 72px 0 16px; }
+.project p { color: var(--ink); line-height: 1.65; }
+.project p + p { margin-top: 1em; }
+.project .back { color: var(--muted); }
+.chips { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.chips li { position: relative; overflow: hidden; cursor: default; transition: transform .35s cubic-bezier(.3,1.6,.5,1), color .2s, box-shadow .25s; padding: 8px 16px; border-radius: 999px; font-size: .9rem; font-weight: 500; color: var(--metal-text); border: 3px solid transparent; background: var(--face) padding-box, var(--rim-v) border-box; box-shadow: var(--lift-sm); }
+.score { margin: 28px 0; max-width: 62ch; }
+.score-bar { display: flex; gap: 4px; height: 16px; }
+.score-bar span { border-radius: 999px; background: var(--ink); }
+.score-bar span:nth-child(2) { opacity: .6; }
+.score-bar span:nth-child(3) { opacity: .3; }
+.score-key { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: .95rem; color: var(--ink); }
+.score-key b { font-weight: 600; margin-right: 4px; }
+.case-stats { margin-top: 36px; }
+.stat .n.n-text { font-size: clamp(1rem, 2.6vw, 1.5rem); line-height: 1.3; padding: 7px 0; }
+.project h1 + p { margin-bottom: 0; }
+html:not([data-theme="dark"]) .score-bar span { background: var(--pink); }
+.chips li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+.chips li:hover { transform: translateY(-4px) scale(1.07); color: var(--hover, var(--pink)); box-shadow: 0 14px 22px -10px rgba(0,0,0,.4); }
+.chips li:hover::after { transform: translateX(120%); transition: transform .7s ease; }
+@media (prefers-reduced-motion: reduce) { .chips li, .chips li:hover { transition: none; transform: none; } .chips li::after { display: none; } }
+
+/* laptop demo carousel */
+.demo { margin: 32px 0 0; }
+.laptop { position: relative; width: 100%; aspect-ratio: 1440 / 810; }
+.laptop .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; filter: drop-shadow(0 30px 30px rgba(0,0,0,.25)); }
+.laptop .screen { position: absolute; left: 13.5%; top: 6.9%; width: 72.9%; height: 80.6%; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #111; border-radius: 4px; outline-offset: 4px; }
+.laptop .screen::-webkit-scrollbar { display: none; }
+.laptop .screen img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: top; scroll-snap-align: start; }
+.demo { position: relative; }
+.demo-arrow.demo-prev { left: 0; }
+.demo-arrow.demo-next { right: 0; }
+.demo-arrow { position: absolute; top: 40%; z-index: 3; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font: inherit; font-size: 1.1rem; color: var(--metal-btn); border: 3px solid transparent; background: var(--face) padding-box, var(--rim-d) border-box; box-shadow: var(--lift-sm); transition: color .15s, transform .15s; }
+.demo-arrow:hover { color: var(--hover, var(--pink)); transform: scale(1.1); }
+@media (max-width: 640px) { .demo-arrow { width: 34px; height: 34px; font-size: .95rem; } }

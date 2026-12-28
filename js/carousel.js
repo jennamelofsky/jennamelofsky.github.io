@@ -1427,6 +1427,8 @@ export function initCarousel(root, overrides = {}) {
             wrap.innerHTML = `<p>Couldn't load the details here. <a href="${href}">Open the full page</a>.</p>`
         }
 
+        if (window.initDemos) window.initDemos(wrap)
+
         const back = document.createElement("button")
         back.type = "button"
         back.className = "button case-back"

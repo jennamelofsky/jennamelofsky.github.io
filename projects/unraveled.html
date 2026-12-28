@@ -26,20 +26,45 @@
     <h1>Unraveled</h1>
     <p>A Chrome extension helping online shoppers evaluate clothing quality, sustainability, and cost per wear using a custom scoring algorithm.</p>
 
-    <p class="facts"><span>Spring 2026</span><svg class="gem" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5Q6 6 11.5 6Q6 6 6 11.5Q6 6 .5 6Q6 6 6 .5Z"/></svg><span>Product Manager</span></p>
+    <p class="facts"><span>Spring 2026</span><svg class="gem" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5Q6 6 11.5 6Q6 6 6 11.5Q6 6 .5 6Q6 6 6 .5Z"/></svg><span>Texas Convergent</span><svg class="gem" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5Q6 6 11.5 6Q6 6 6 11.5Q6 6 .5 6Q6 6 6 .5Z"/></svg><span>Product Lead</span></p>
 
     <img class="hero-img" src="../images/unraveled.jpg" alt="Unraveled cover art">
 
-    <h2>The problem</h2>
-    <p>Placeholder: who are the shoppers, and why is it hard to tell which products are sustainable?</p>
-    <h2>Research &amp; insights</h2>
-    <p>Placeholder: what did you learn from users or the market?</p>
-    <h2>What I owned as PM</h2>
-    <p>Placeholder: vision, prioritization, roadmap, working with the team.</p>
-    <h2>The solution</h2>
-    <p>Placeholder: how the sustainability score works and how the extension suggests better alternatives.</p>
-    <h2>Outcome &amp; what I learned</h2>
-    <p>Placeholder: results, metrics, and reflections.</p>
+    <ul class="chips" aria-label="Skills">
+      <li>Product Strategy</li><li>Competitive Analysis</li><li>MVP Scoping</li><li>Cross-Functional Leadership</li>
+    </ul>
+
+    <h2>About the Product</h2>
+    <p>Unraveled helps shoppers assess clothing while they browse online. The Chrome extension reads product details from a retailer’s page and displays a sustainability score and estimated cost per wear. Its score combines fiber composition (50%), brand ethics (30%), and trend longevity (20%). Shoppers can also explore more sustainable alternatives.</p>
+
+    <div class="score" role="img" aria-label="Score weights: Fiber Composition 50%, Brand Ethics 30%, Trend Longevity 20%">
+      <div class="score-bar"><span style="flex:50"></span><span style="flex:30"></span><span style="flex:20"></span></div>
+      <ul class="score-key">
+        <li><b>50%</b> Fiber Composition</li>
+        <li><b>30%</b> Brand Ethics</li>
+        <li><b>20%</b> Trend Longevity</li>
+      </ul>
+    </div>
+
+    <p>To estimate trend longevity, Unraveled analyzes Google Trends search data and models how interest in a style grows and declines. TikTok and Pinterest signals help inform the forecast’s confidence. A companion web app also lets shoppers upload a clothing photo for analysis, using OpenAI to identify the style. Gemini helps extract product details when the initial extraction method falls short.</p>
+
+    <div class="demo" aria-roledescription="carousel" aria-label="Unraveled demo screenshots">
+      <div class="laptop">
+        <div class="screen" tabindex="0">
+          <img src="../images/unraveled-demo-1.jpg" alt="Unraveled demo screenshot 1 of 3" loading="lazy">
+          <img src="../images/unraveled-demo-2.jpg" alt="Unraveled demo screenshot 2 of 3" loading="lazy">
+          <img src="../images/unraveled-demo-3.jpg" alt="Unraveled demo screenshot 3 of 3" loading="lazy">
+        </div>
+        <img class="frame" src="../images/laptop-frame.svg" alt="">
+      </div>
+      <button type="button" class="demo-arrow demo-prev" data-dir="-1" aria-label="Previous screenshot">←</button>
+      <button type="button" class="demo-arrow demo-next" data-dir="1" aria-label="Next screenshot">→</button>
+    </div>
+
+    <h2>My Work</h2>
+    <p>I helped develop the product idea and led a seven-person team across product, technology, and design. I analyzed 11 sustainability and shopping tools to identify an opportunity for Unraveled, researched potential users, and helped define the product’s position in the market. I also prioritized features for the MVP, balancing user needs with technical feasibility and our timeline.</p>
+    <p>I helped build and present our pitch, including the product concept, market opportunity, and business model assumptions. Unraveled won Best Design out of 12 teams at Texas Convergent’s Spring 2026 Demo Day.</p>
+
   </main>
 
   <footer>
@@ -58,5 +83,6 @@
   </footer>
 
   <script src="../js/theme.js"></script>
+  <script src="../js/demo.js"></script>
 </body>
 </html>
