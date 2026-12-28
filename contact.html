@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
-<body class="">
+<body class="is-contact">
   <nav class="nav" aria-label="Main">
     <button id="theme-switch" class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode"></button>
     <div class="nav-links">
@@ -23,25 +23,27 @@
 
   <main class="page">
     <section class="contact">
-      <h1 class="big">Contact Me</h1>
+      <div class="contact-intro">
+        <h1 class="big">Contact Me</h1>
+      </div>
       <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST">
         <!-- Web3Forms access key: public by design, it only routes messages to your inbox. Paste yours here. -->
         <input type="hidden" name="access_key" value="eefdc558-7356-4002-be78-ddf26cded8bd">
         <input type="hidden" name="subject" value="New message from jennamelofsky.com">
         <input type="hidden" name="from_name" value="jennamelofsky.com contact form">
-        <label>Name
-          <input type="text" name="name" required autocomplete="name">
-        </label>
-        <label>Email
-          <input type="email" name="email" required autocomplete="email">
-        </label>
-        <label>Message
-          <textarea name="message" rows="6" required></textarea>
-        </label>
+          <label>Name
+            <input type="text" name="name" required autocomplete="name">
+          </label>
+          <label>Email
+            <input type="email" name="email" required autocomplete="email">
+          </label>
+          <label>Message
+            <textarea name="message" rows="2" required></textarea>
+          </label>
+          <button class="button" type="submit">Send Message</button>
+          <p class="form-status" id="status" role="status"></p>
         <!-- spam trap: real visitors never see or tick this; bots do -->
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="button" type="submit">Send Message</button>
-        <p class="form-status" id="status" role="status"></p>
       </form>
     </section>
   </main>

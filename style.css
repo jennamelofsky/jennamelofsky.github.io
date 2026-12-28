@@ -433,3 +433,29 @@ html:not([data-theme="dark"]) .score-bar span { background: var(--pink); }
 .mq-track { display: inline-flex; gap: 48px; animation: mq var(--mq-time, 10s) linear infinite; will-change: transform; }
 @keyframes mq { 0%, 18% { transform: translateX(0); } 100% { transform: translateX(calc(-1 * var(--mq-dist))); } }
 @media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } .plaque .mq { -webkit-mask: none; mask: none; text-overflow: ellipsis; } }
+
+/* footer sits at the very bottom of the window on short pages (same spot as the portfolio page) and scrolls away on long ones */
+body:not(.is-portfolio) { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body:not(.is-portfolio) main.page { flex: 1 0 auto; min-height: 0; width: 100%; box-sizing: border-box; padding-bottom: 32px; }
+body:not(.is-portfolio) footer { flex: none; }
+
+/* contact page: centered title and a stacked form, sized to fit one screen */
+.contact { display: block; text-align: center; max-width: 560px; margin: 0 auto; }
+.contact .big { margin: 0 auto 28px; max-width: none; font-size: clamp(3.2rem, 9vw, 5.4rem); line-height: 1; }
+.contact .form { width: 100%; margin: 0; gap: 14px; text-align: left; }
+.contact .form label { gap: 6px; }
+.contact .form textarea { resize: none; min-height: 0; }
+.contact .form .button { justify-self: center; margin-top: 6px; }
+.contact .form-status { min-height: 1.2em; text-align: center; }
+body.is-contact main.page { display: flex; align-items: center; padding-top: 110px; padding-bottom: 16px; }
+body.is-contact main.page > .contact { width: 100%; }
+@media (max-width: 720px) { body.is-contact main.page { display: block; padding-top: 130px; padding-bottom: 32px; } .contact .big { font-size: clamp(2.6rem, 13vw, 4rem); } .contact .form textarea { min-height: 120px; } }
+.contact .form { position: relative; gap: 12px; }
+.contact .form-status { position: absolute; left: 0; right: 0; top: 100%; margin: 4px 0 0; min-height: 0; }
+.contact .big { font-size: clamp(3.2rem, 9vw, 4.9rem); margin-bottom: 24px; }
+body.is-contact main.page { padding-top: 100px; }
+body.is-contact main.page { padding-top: 122px; }
+.contact .big { font-size: clamp(3rem, 8.5vw, 4.5rem); margin-bottom: 20px; }
+.contact .form { gap: 10px; }
+.contact .form .button { margin-top: 4px; }
+.contact .form textarea { resize: vertical; }
