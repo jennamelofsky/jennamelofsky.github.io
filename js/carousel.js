@@ -324,6 +324,8 @@ function createCarousel(mount, options) {
 
     let userInteracted = false
 
+    // the card marked data-start is the one centered when the page opens
+    const startIndex = Math.max(0, sourceProjects.findIndex((p) => p.start))
     const sources = sourceProjects.map((project, index) => {
         const source = {
             texture: null,
@@ -348,7 +350,7 @@ function createCarousel(mount, options) {
                     recomputeTotal()
 
                     if (!userInteracted) {
-                        scroll = centerForIndex(0)
+                        scroll = centerForIndex(startIndex)
                         target = scroll
                     }
                 },
@@ -463,7 +465,7 @@ function createCarousel(mount, options) {
         }
     }
 
-    let scroll = centerForIndex(0)
+    let scroll = centerForIndex(startIndex)
     let target = scroll
     let previousScroll = scroll
     let scrollEnergy = 0
@@ -1380,6 +1382,7 @@ export function initCarousel(root, overrides = {}) {
         description: li.dataset.desc,
         image: li.dataset.image || "",
         href: li.dataset.href || "",
+        start: li.hasAttribute("data-start"),
     }))
 
     const mount = root.querySelector("#gl")
