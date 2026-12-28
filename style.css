@@ -546,3 +546,16 @@ body.is-music .music .big { margin-top: 0; }
 
 /* recap heading matches the page title font */
 .stats h2 { font-family: "Fraunces", Georgia, serif; font-weight: 700; }
+
+/* portfolio: the Close button sits right above the enlarged cover, aligned to its right edge */
+.gl-close {
+  --ph: min(450px, 48vh, 78vw);
+  top: max(92px, calc(50% - var(--ph) * 0.59 - 38px));
+  right: max(20px, calc(50% - var(--ph) * 0.59 * var(--cover-aspect, 1.7778)));
+}
+@media (max-width: 640px) { .gl-close { top: max(92px, calc(50% - var(--ph) * 0.59 - 38px)); } }
+.contact .form .button { margin-top: 0; }
+/* Send Message sits as far below the message box as one field sits below the previous one (box bottom to next box top) */
+.contact .form .button { margin-top: 26px; }
+.contact .form .button { margin-top: 30px; }
+.stats h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }

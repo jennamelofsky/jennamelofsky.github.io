@@ -1487,6 +1487,10 @@ export function initCarousel(root, overrides = {}) {
             root.classList.toggle("is-focused", open)
             caseLayer.setAttribute("aria-hidden", String(!open))
             if (open) {
+                // the Close button lines up with the enlarged cover, so it needs the cover's proportions
+                const probe = new Image()
+                probe.onload = () => root.style.setProperty("--cover-aspect", probe.naturalWidth / probe.naturalHeight)
+                probe.src = projects[index].image
                 caseLayer.scrollTop = 0
                 showCase(projects[index].href)
                 caseLayer.focus({ preventScroll: true }) // lets the keyboard scroll it
