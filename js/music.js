@@ -35,26 +35,53 @@ function blocked(t) {
 
 function row(t) {
   const li = document.createElement('li');
-  li.className = 'track' + (t.now ? ' now' : '');
+  li.className = 'np' + (t.now ? ' now' : '');
+  const placeholder = () => { const d = document.createElement('div'); d.className = 'cover'; return d; };
   let art;
   if (t.art) {
     art = document.createElement('img');
-    art.src = t.art; art.alt = ''; art.loading = 'lazy';
-    art.onerror = () => { const d = document.createElement('div'); d.className = 'art'; art.replaceWith(d); };
+    art.className = 'cover'; art.src = t.art; art.alt = 'Album art for ' + t.album;
+    art.onerror = () => art.replaceWith(placeholder());
   } else {
-    art = document.createElement('div'); art.className = 'art';
+    art = placeholder();
   }
-  const info = document.createElement('div'); info.className = 'info';
-  const title = document.createElement('div'); title.className = 't'; title.textContent = t.name;
-  const artist = document.createElement('div'); artist.className = 'a'; artist.textContent = t.artist;
-  const album = document.createElement('div'); album.className = 'al'; album.textContent = t.album;
+  const plaque = document.createElement('div'); plaque.className = 'plaque';
   const when = document.createElement('div'); when.className = 'when';
   when.textContent = t.now ? 'Now playing' : t.uts ? 'Last played ' + ago(t.uts) : '';
-  info.append(when, title, artist);
-  if (t.album) info.append(album);
-  li.append(art, info);
+  const title = document.createElement('div'); title.className = 't'; title.textContent = t.name;
+  const artist = document.createElement('div'); artist.className = 'a'; artist.textContent = t.artist;
+  plaque.append(when, title, artist);
+  if (t.album) { const album = document.createElement('div'); album.className = 'al'; album.textContent = t.album; plaque.append(album); }
+  li.append(art, plaque);
   return li;
 }
+
+let lastKey = '';
+
+// Lines that are too wide scroll across like the iPhone Now Playing screen; short ones stay put.
+function marquee() {
+  list.querySelectorAll('.plaque .t, .plaque .a, .plaque .al').forEach((line) => {
+    const text = line.dataset.text || (line.dataset.text = line.textContent);
+    line.classList.remove('mq');
+    line.style.removeProperty('--mq-dist'); line.style.removeProperty('--mq-time');
+    line.textContent = text;
+    if (line.scrollWidth <= line.clientWidth + 1) return;
+    const gap = 48;
+    const one = document.createElement('span'); one.textContent = text;
+    const track = document.createElement('span'); track.className = 'mq-track';
+    const copy = one.cloneNode(true); copy.setAttribute('aria-hidden', 'true');
+    track.append(one, copy);
+    line.replaceChildren(track);
+    const dist = one.offsetWidth + gap;
+    line.style.setProperty('--mq-dist', dist + 'px');
+    line.style.setProperty('--mq-time', Math.max(6, dist / 38 + 2) + 's');
+    line.classList.add('mq');
+    line.setAttribute('aria-label', text);
+  });
+}
+let mqTimer;
+window.addEventListener('resize', () => { clearTimeout(mqTimer); mqTimer = setTimeout(marquee, 200); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(marquee);
 
 async function get(path) {
   const r = await fetch(API + path);
@@ -68,7 +95,9 @@ async function load() {
     const now = (playing.listens || []).map(l => norm(l, true));
     const past = (recent.listens || []).map(l => norm(l, false));
     const tracks = [...now, ...past].filter(t => !blocked(t)).slice(0, COUNT);
-    list.replaceChildren(...tracks.map(row));
+    const key = tracks.map(t => t.name + '|' + t.artist + '|' + (t.now ? 'now' : t.uts)).join(',');
+    if (key !== lastKey) { lastKey = key; list.replaceChildren(...tracks.map(row)); marquee(); }
+    else list.querySelectorAll('.when').forEach((w, i) => { const t = tracks[i]; if (t) w.textContent = t.now ? 'Now playing' : t.uts ? 'Last played ' + ago(t.uts) : ''; });
     note.textContent = tracks.length ? '' : 'Nothing to show yet. Check back soon.';
   } catch (e) {
     note.textContent = "Couldn't load my listening right now.";

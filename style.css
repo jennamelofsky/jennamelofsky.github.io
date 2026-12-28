@@ -73,8 +73,8 @@ html[data-theme="dark"] {
   --metal-active: rgba(255,255,255,.14);
 }
 /* anything drawn on the metal keeps the original dark-on-light text */
-.nav, .button, .orb, .track, .stat { --ink: var(--metal-ink); --text: var(--metal-text); }
-.track, .stat { color: var(--metal-text); }
+.nav, .button, .orb, .track, .stat, .plaque { --ink: var(--metal-ink); --text: var(--metal-text); }
+.track, .stat, .plaque { color: var(--metal-text); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 120px; }
@@ -407,3 +407,29 @@ html:not([data-theme="dark"]) .score-bar span { background: var(--pink); }
 .demo-arrow { position: absolute; top: 40%; z-index: 3; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font: inherit; font-size: 1.1rem; color: var(--metal-btn); border: 3px solid transparent; background: var(--face) padding-box, var(--rim-d) border-box; box-shadow: var(--lift-sm); transition: color .15s, transform .15s; }
 .demo-arrow:hover { color: var(--hover, var(--pink)); transform: scale(1.1); }
 @media (max-width: 640px) { .demo-arrow { width: 34px; height: 34px; font-size: .95rem; } }
+
+/* music: big album art with a shiny plaque underneath */
+.recent { width: min(100%, 440px); margin-top: 40px; }
+.np { display: block; }
+.np .cover { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0; background: linear-gradient(135deg, #c9c9d0, #9a9aa3); box-shadow: 0 0 0 1.5px var(--ring), 0 28px 50px -22px rgba(0,0,0,.5); }
+.plaque { position: relative; overflow: hidden; width: 100%; box-sizing: border-box; margin: 22px 0 0; padding: 18px 24px 20px; text-align: center; border-radius: 22px; border: 3px solid transparent; background: var(--face) padding-box, var(--rim-v) border-box; box-shadow: var(--lift-sm); }
+.plaque .when { font-size: .76rem; text-transform: uppercase; letter-spacing: .14em; color: var(--metal-faint); margin-bottom: 6px; }
+.np.now .plaque .when { color: var(--pink); font-weight: 600; }
+.plaque .t { font-size: 1.35rem; font-weight: 600; color: var(--metal-ink); letter-spacing: -.01em; }
+.plaque .a { font-size: 1rem; color: var(--metal-soft); margin-top: 2px; }
+.plaque .al { font-size: .88rem; color: var(--metal-faint); margin-top: 2px; }
+
+.recent { grid-template-columns: minmax(0, 1fr); }
+.np, .plaque { min-width: 0; }
+
+/* recap: genre bars span the same width as the stat tiles */
+.stats { max-width: 620px; }
+.stat-cols { max-width: none; }
+.stat { padding: 16px 10px; border-radius: 24px; }
+
+/* one line per detail; long ones slide across, iPhone style */
+.plaque .t, .plaque .a, .plaque .al { white-space: nowrap; overflow: hidden; }
+.plaque .mq { text-align: left; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.mq-track { display: inline-flex; gap: 48px; animation: mq var(--mq-time, 10s) linear infinite; will-change: transform; }
+@keyframes mq { 0%, 18% { transform: translateX(0); } 100% { transform: translateX(calc(-1 * var(--mq-dist))); } }
+@media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } .plaque .mq { -webkit-mask: none; mask: none; text-overflow: ellipsis; } }

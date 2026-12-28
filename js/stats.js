@@ -27,6 +27,5 @@
   };
   bars('genres', d.genres || [], g => g.pct, g => g.pct + '%');
 
-  if (d.since) document.getElementById('stats-note').textContent = 'Since ' + d.since + '.';
   document.getElementById('stats').hidden = false;
 })();
